@@ -1,8 +1,9 @@
+document.documentElement.classList.add('js');
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Glowing spores (preloader + hero floor), clustered like the cave floor */
+/* Glowing spores, clustered like the cave floor */
 $$('.spores').forEach(box => {
   const total = +box.dataset.count;
   const clusters = Array.from({ length: 9 }, () => [Math.random() * 100, Math.random() * 100]);
@@ -19,6 +20,10 @@ $$('.spores').forEach(box => {
   }
 });
 
+/* Rest the spores that are off screen */
+const sleeper = new IntersectionObserver(list => list.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)));
+$$('.spores').forEach(box => sleeper.observe(box));
+
 const preloader = $('#preloader');
 setTimeout(() => preloader.classList.add('done'), calm ? 400 : 2200);
 
@@ -34,7 +39,7 @@ let target = null;
 function place() {
   if (!target) return glove.classList.remove('on');
   const r = target.getBoundingClientRect();
-  const y = target.classList.contains('track') ? r.top + r.height * .62 : r.top + r.height / 2;
+  const y = r.top + r.height / 2;
   glove.style.translate = `${Math.max(2, r.left - 48)}px ${y - 18}px`;
   glove.classList.add('on');
 }
@@ -47,7 +52,6 @@ const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2,
 const tracks = $$('.track');
 function showOnPad(track, state) {
   if (!track.closest('.reels')) return;
-  $('#padNum').textContent = track.dataset.num;
   $('#padName').textContent = track.dataset.name;
   $('#padState').textContent = state;
 }
@@ -57,6 +61,7 @@ tracks.forEach(track => {
   flag.textContent = ready ? 'Ready!' : 'Coming soon';
   const set = playing => {
     track.classList.toggle('playing', playing);
+    $('.engine').classList.toggle('is-playing', !!$('.track.playing'));
     button.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${track.dataset.name} demo`);
     if (ready) flag.textContent = playing ? 'Playing!' : 'Ready!';
   };
@@ -76,22 +81,38 @@ tracks.forEach(track => {
   seek.addEventListener('input', () => { audio.currentTime = seek.value / 100 * audio.duration; });
 });
 
-/* Coach category picker */
-const coaches = $$('.coach');
-let current = 0;
-$$('.arrow').forEach(a => a.addEventListener('click', () => {
-  coaches[current].hidden = true;
-  current = (current + +a.dataset.step + coaches.length) % coaches.length;
-  coaches[current].hidden = false;
-  $('#coachName').textContent = coaches[current].dataset.c;
+/* Mentor roster */
+const cats = $$('.cat'), rosters = $$('.roster');
+function pickCat(i) {
+  cats.forEach((c, n) => { c.classList.toggle('is-on', n === i); c.setAttribute('aria-pressed', n === i); });
+  rosters.forEach((r, n) => r.classList.toggle('is-on', n === i));
+}
+cats.forEach((c, i) => c.addEventListener('click', () => pickCat(i)));
+pickCat(0);
+
+/* Rune Garden: pick a category, then open one title at a time */
+const tabs = $$('button.tab'), quests = $$('.quest');
+function showGroup(key) {
+  tabs.forEach(t => { t.classList.toggle('is-on', t.dataset.f === key); t.setAttribute('aria-pressed', t.dataset.f === key); });
+  $$('.group').forEach(g => { g.hidden = g.dataset.g !== key; });
+  quests.forEach(q => { q.open = false; });
+}
+tabs.forEach(t => t.addEventListener('click', () => showGroup(t.dataset.f)));
+showGroup('games');
+quests.forEach(q => q.addEventListener('toggle', () => {
+  if (!q.open) return;
+  quests.forEach(o => { if (o !== q) o.open = false; });
+  target = null; place();
+  const top = q.getBoundingClientRect().top;
+  if (top < 80 || q.getBoundingClientRect().bottom > innerHeight) scrollBy({ top: top - 90, behavior: calm ? 'auto' : 'smooth' });
 }));
 
-/* Credit filters */
-const chips = $$('.filters .chip');
-chips.forEach(chip => chip.addEventListener('click', () => {
-  chips.forEach(c => { c.classList.toggle('is-on', c === chip); c.setAttribute('aria-pressed', c === chip); });
-  $$('.group').forEach(g => { g.hidden = chip.dataset.f !== 'all' && g.dataset.g !== chip.dataset.f; });
-}));
+/* Floor map lights up the room you are in */
+const nodes = $$('.map a');
+const rooms = new IntersectionObserver(list => list.forEach(e => {
+  if (e.isIntersecting) nodes.forEach(n => n.classList.toggle('here', n.dataset.sec === e.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+$$('main section').forEach(s => rooms.observe(s));
 
 /* Contact form opens the visitor's email app (demo has no server) */
 $('#form').addEventListener('submit', e => {
@@ -101,6 +122,7 @@ $('#form').addEventListener('submit', e => {
   location.href = `mailto:matthewchangVO@gmail.com?subject=${encodeURIComponent(d.get('subject'))}&body=${encodeURIComponent(body)}`;
 });
 
+/* Placeholder styling if an image can't load */
 /* Placeholder styling if an image can't load */
 $$('main img').forEach(img => {
   const miss = () => img.classList.add('missing');
