@@ -1,9 +1,9 @@
 # Matthew Chang | Voice Actor Demo (ShakurWebsites)
 
-One-page, hand-coded concept in HTML, CSS and JS (flexbox only).
+One-page, hand-coded concept in HTML, CSS and JS (flexbox only). This version is themed as a rune barrow: one continuous stone chamber, a rune door title screen, glowing spores and a click-to-open "Rune Garden" for credits. All artwork for the theme is original.
 
 ## Add the demo audio
-Put files in `public/assets/audio/`, then set each `<audio src="">` in `index.html`:
+Put files in `public/assets/audio/`, then set each `<audio src="">` in `public/index.html`:
 
 | Player (aria-label) | Suggested file |
 |---|---|
@@ -15,8 +15,8 @@ Put files in `public/assets/audio/`, then set each `<audio src="">` in `index.ht
 
 ## Other notes
 - Images currently load from matthewchangvo.com. Before going live, save copies into `assets/` and update the paths.
-- `assets/glove.svg` is the selection pointer. Replace the file to use your own art.
+- `assets/glove.svg` is the selection pointer.
 - CV: `assets/Matthew-Chang-CV.pdf`.
 - The contact form opens the visitor's email app. A live site would need a form service.
 - The page has a `noindex` tag so the demo stays out of search results. Remove it at launch.
-- Fonts: Itim and M PLUS Rounded 1c (SIL Open Font License, included).
+- Fonts: Cinzel, Crimson Text, Alegreya Sans and Noto Sans Runic (SIL Open Font License, included).
