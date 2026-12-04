@@ -1,0 +1,36 @@
+@media (max-width:1180px){
+  .menu{display:block}
+  .nav nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:16px;gap:10px;background:var(--ink);border-bottom:2px solid var(--blue);max-height:calc(100vh - 70px);overflow:auto}
+  .nav nav.open{display:flex}
+}
+@media (max-width:900px){
+  .hero{flex-direction:column-reverse;justify-content:flex-end;gap:34px;background:linear-gradient(168deg,var(--blue) 0 38%,var(--ink) 38% 100%)}
+  .hero-text{flex:none;align-items:center;text-align:center}
+  .portrait{flex:none;width:min(300px,76vw)}
+  .actions{justify-content:center}
+  .notebook,.studio-wrap{flex-direction:column;align-items:center}
+  .pad{flex:none;width:100%;max-width:320px}
+  .pad-num{font-size:6rem}
+  .reels,.studio-wrap>div{flex:none;width:100%}
+  .studio-wrap figure{flex:none;width:100%;max-width:420px}
+  .split{flex-direction:column;align-items:center;background:linear-gradient(172deg,var(--ink) 0 52%,var(--blue) 52% 100%)}
+  .contact-intro,form{flex:none;width:100%}
+}
+@media (max-width:560px){
+  .notebook{padding:34px 14px}
+  .cave-room{padding:70px 4vw}
+  .row{flex-direction:column;gap:4px}
+  .row dt{flex:none}
+  .row dd{align-self:stretch}
+  .card{flex:1 1 100%}
+  .shots img{height:auto;width:100%}
+  .flag{right:0}
+  .panel,form{padding:24px 20px}
+}
+@media (hover:none),(pointer:coarse){#glove{display:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-iteration-count:1!important;transition:none!important}
+  .pre-core span,.portal,#glove.on,.track.playing .bar{animation:none!important}
+  .spores i{animation:none;opacity:.6}
+}
